@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Japon';
+  src: url('/fonts/Japon.woff2') format('woff2'),
+       url('/fonts/Japon.woff') format('woff'),
+       url('/fonts/Japon.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
