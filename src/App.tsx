@@ -1,4 +1,5 @@
 import Hero from './components/Hero';
+import Experience from './components/Experience';
 import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import Header from './components/Header';
@@ -7,11 +8,14 @@ import WhatsAppFloat from './components/WhatsAppFloat';
 
 function App() {
   return (
-    <div className="min-h-screen bg-blanco-contraste">
+    <div className="min-h-screen">
       <Header />
-      <Hero />
-      <Gallery />
-      <Contact />
+      <main>
+        <Hero />
+        <Experience />
+        <Gallery />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppFloat />
     </div>

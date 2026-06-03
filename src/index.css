@@ -2,12 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Japon';
-  src: url('/fonts/Japon.woff2') format('woff2'),
-       url('/fonts/Japon.woff') format('woff'),
-       url('/fonts/Japon.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-negro-base antialiased bg-crema;
+  }
+
+  ::selection {
+    @apply bg-red-acento/20 text-negro-base;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.2em] text-red-acento mb-3;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-semibold text-negro-base leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gris-neutro max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-red-acento text-blanco-contraste px-8 py-3.5 rounded-full text-base font-semibold shadow-lg shadow-red-acento/25 hover:bg-red-hover transition-all duration-300 hover:shadow-xl hover:shadow-red-acento/30 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-negro-base/15 text-negro-base px-8 py-3.5 rounded-full text-base font-semibold hover:border-red-acento hover:text-red-acento transition-all duration-300 bg-blanco-contraste/80 backdrop-blur-sm;
+  }
+
+  .card-elevated {
+    @apply bg-blanco-contraste rounded-2xl shadow-card border border-crema-oscuro/60 transition-shadow duration-300 hover:shadow-card-hover;
+  }
 }

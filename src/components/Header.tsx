@@ -1,93 +1,106 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import Logo from "./Logo";
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import Logo from './Logo';
 
-const images = [
-  "teppan1.jpg",
-  "teppan2.jpg",
-  "teppan1.jpg",
-  "teppan2.jpg",
-  "teppan1.jpg",
+const navItems = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'experiencia', label: 'Experiencia' },
+  { id: 'galeria', label: 'Galería' },
+  { id: 'contacto', label: 'Contacto' },
 ];
 
 function Header() {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const [current, setCurrent] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % images.length);
-    }, 4000); // cambia cada 4 segundos
-    return () => clearInterval(interval);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  return (
-    <header className="relative bg-negro-base shadow-lg fixed w-full top-0 z-50 border-b border-gris-neutro/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-6">
-          <div className="flex items-center space-x-3">
-            <Logo className="w-20 h-20" />
-            <span className="text-4xl font-bold text-blanco-contraste hidden sm:block font-japon">
-              Tomodachi Teppanyaki
-            </span>
-          </div>
+  const scrollToSection = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-          <nav className="hidden md:flex items-center space-x-8">
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-negro-base/95 backdrop-blur-md shadow-nav py-3'
+          : 'bg-transparent py-5'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center">
+          <button
+            type="button"
+            onClick={() => scrollToSection('inicio')}
+            className="flex items-center gap-3 group"
+          >
+            <Logo className="w-12 h-12 sm:w-14 sm:h-14 transition-transform group-hover:scale-105" />
+            <div className="hidden sm:block text-left">
+              <span className="block font-display text-xl font-semibold text-blanco-contraste leading-none tracking-wide">
+                Tomodachi
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.25em] text-dorado-claro/90 mt-0.5">
+                Teppanyaki
+              </span>
+            </div>
+          </button>
+
+          <nav className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="px-4 py-2 text-sm font-medium text-blanco-contraste/85 hover:text-blanco-contraste rounded-full hover:bg-white/10 transition-colors"
+              >
+                {item.label}
+              </button>
+            ))}
             <button
-              onClick={() => scrollToSection("inicio")}
-              className="text-blanco-contraste hover:text-red-acento transition-colors font-medium"
+              type="button"
+              onClick={() => scrollToSection('contacto')}
+              className="ml-3 btn-primary !py-2.5 !px-6 !text-sm !shadow-md"
             >
-              Inicio
-            </button>
-            <button
-              onClick={() => scrollToSection("galeria")}
-              className="text-blanco-contraste hover:text-red-acento transition-colors font-medium"
-            >
-              Galería
-            </button>
-            <button
-              onClick={() => scrollToSection("contacto")}
-              className="text-blanco-contraste hover:text-red-acento transition-colors font-medium"
-            >
-              Contacto
+              Reservar
             </button>
           </nav>
+
+          <button
+            type="button"
+            className="md:hidden p-2 text-blanco-contraste rounded-lg hover:bg-white/10"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          >
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
         </div>
-      </div>
 
-      {/* Abanico o carrusel de fotos */}
-      <div className="relative w-full overflow-hidden h-56 sm:h-72 md:h-96">
-        <motion.div
-          key={current}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
-          className="absolute inset-0"
-        >
-          <img
-            src={images[current]}
-            alt={`Imagen ${current + 1}`}
-            className="w-full h-full object-cover opacity-90"
-          />
-        </motion.div>
-
-        {/* Indicadores inferiores */}
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-          {images.map((_, i) => (
+        {menuOpen && (
+          <nav className="md:hidden mt-4 pb-4 border-t border-white/10 pt-4 flex flex-col gap-1 animate-fade-in">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="text-left px-4 py-3 text-blanco-contraste font-medium rounded-lg hover:bg-white/10"
+              >
+                {item.label}
+              </button>
+            ))}
             <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-3 h-3 rounded-full ${
-                current === i ? "bg-red-acento" : "bg-white/40"
-              }`}
-            />
-          ))}
-        </div>
+              type="button"
+              onClick={() => scrollToSection('contacto')}
+              className="mt-2 mx-4 btn-primary text-center"
+            >
+              Reservar evento
+            </button>
+          </nav>
+        )}
       </div>
     </header>
   );
